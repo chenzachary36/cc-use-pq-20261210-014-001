@@ -15,5 +15,16 @@ input[type=checkbox]{width:20px;height:20px}form{display:grid;gap:12px}form butt
 caption{font-weight:600;text-align:left;margin-bottom:8px}td,th{border-bottom:1px solid #ced8cd;padding:8px;white-space:normal;min-width:70px}
 .notice{color:#7d3a1f;background:#fff4dd;padding:9px;border-left:4px solid #bc7750}
 .info{color:#245744;min-height:24px}.selected{border:2px solid #3e735b}.tag{display:inline-block;padding:3px 8px;border-radius:4px;background:#dce8dc}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.chip-held{background:#e3ecdd;color:#2f5240}.chip-inside{background:#fdecc8;color:#7a5210}
+.chip-partial{background:#f6e2c7;color:#8a4d12}.chip-returned{background:#dcefe2;color:#1f5138}
+.chip-expired{background:#f3e0d8;color:#7d3a1f}.chip-cancelled{background:#e6e6e6;color:#555}
+.member-desk{border:1px solid #c7d3c7;border-radius:8px;padding:14px;margin:4px 0 16px;background:#f7faf5}
+.member-desk h3{margin:0 0 10px}.member-desk .stats{margin-bottom:10px}
+.member-desk table td:first-child{white-space:nowrap}.member-desk .note-cell{min-width:150px;max-width:260px}
+.member-note{margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.member-form{margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));align-items:end}
+.member-form .row{grid-column:1/-1}.member-form [role=alert]{grid-column:1/-1;margin:0}
+.selected-team .legacy-heading{margin:18px 0 4px;color:#50675c;border-top:1px dashed #c7d3c7;padding-top:14px}
+.member-roster-slot:empty::before{content:'正在加载逐成员席位…';color:#50675c}
 canvas{width:100%;height:auto;display:block}.group-card{min-height:160px}.muted{font-size:.9rem;color:#50675c}footer{color:#50675c}
 @media(max-width:500px){.frame{padding:12px}section{padding:12px}h1{font-size:1.65rem}button{max-width:100%}#links nav{gap:10px;font-size:.9rem}}

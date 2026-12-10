@@ -1,0 +1,742 @@
+{
+  "generatedAt": "2026-12-10T20:06:14.295Z",
+  "requirement": "固定低速 Chromium 从归还岗位冷开完成一笔部分归还",
+  "conditions": {
+    "chromium": "141.0.7390.37",
+    "viewport": "390x844",
+    "deviceScaleFactor": 1,
+    "isMobile": true,
+    "hasTouch": true,
+    "network": {
+      "latencyMs": 80,
+      "downloadThroughputBps": 240000,
+      "uploadThroughputBps": 100000
+    },
+    "cpuThrottlingRate": 3,
+    "cache": "每个上下文新建并 CDP clearBrowserCache"
+  },
+  "budget": {
+    "limitBytes": 18432,
+    "entryChunkBytes": 12596,
+    "coldPreSelectScriptBytes": 16595,
+    "coldPreSelectScriptPaths": [
+      "/js/trail-c16fbc8c.js",
+      "/js/gate-90bc537f.js"
+    ],
+    "membersChunkUrl": "/js/members-29929890.js",
+    "pass": true
+  },
+  "seed": {
+    "sequence": 3,
+    "calls": [
+      {
+        "key": "profile-seed-reserve-T0001",
+        "action": "reserve",
+        "id": null,
+        "sequence": 1
+      },
+      {
+        "key": "profile-seed-reserve-T0002",
+        "action": "reserve",
+        "id": null,
+        "sequence": 2
+      },
+      {
+        "key": "profile-seed-admit-T0001-M123",
+        "action": "admit",
+        "id": "T0001",
+        "sequence": 3
+      }
+    ]
+  },
+  "phases": [
+    {
+      "name": "归还岗位低速冷开",
+      "ms": 533,
+      "cls": 0,
+      "overflow": false,
+      "longTasks": [],
+      "paints": [
+        {
+          "time": 232,
+          "value": 0,
+          "name": "first-paint"
+        },
+        {
+          "time": 232,
+          "value": 0,
+          "name": "first-contentful-paint"
+        }
+      ],
+      "scripts": {
+        "count": 2,
+        "bytes": 16595,
+        "wire": 17195,
+        "rows": [
+          {
+            "path": "/js/trail-c16fbc8c.js",
+            "bytes": 12596,
+            "wire": 12896,
+            "start": 99,
+            "end": 257
+          },
+          {
+            "path": "/js/gate-90bc537f.js",
+            "bytes": 3999,
+            "wire": 4299,
+            "start": 261,
+            "end": 364
+          }
+        ]
+      },
+      "api": {
+        "count": 1,
+        "bytes": 697,
+        "wire": 997,
+        "rows": [
+          {
+            "path": "/api/return",
+            "bytes": 697,
+            "wire": 997,
+            "start": 366,
+            "end": 452
+          }
+        ]
+      },
+      "other": {
+        "count": 1,
+        "bytes": 3614,
+        "wire": 3914,
+        "rows": [
+          {
+            "path": "/style.css",
+            "bytes": 3614,
+            "wire": 3914,
+            "start": 99,
+            "end": 213
+          }
+        ]
+      }
+    },
+    {
+      "name": "选中团队后才加载逐成员详情",
+      "ms": 292,
+      "cls": 0,
+      "overflow": false,
+      "longTasks": [],
+      "paints": [],
+      "scripts": {
+        "count": 1,
+        "bytes": 7452,
+        "wire": 7752,
+        "rows": [
+          {
+            "path": "/js/members-29929890.js",
+            "bytes": 7452,
+            "wire": 7752,
+            "start": 570,
+            "end": 691
+          }
+        ]
+      },
+      "api": {
+        "count": 1,
+        "bytes": 1672,
+        "wire": 1972,
+        "rows": [
+          {
+            "path": "/api/members",
+            "bytes": 1672,
+            "wire": 1972,
+            "start": 693,
+            "end": 790
+          }
+        ]
+      },
+      "other": {
+        "count": 0,
+        "bytes": 0,
+        "wire": 0,
+        "rows": []
+      }
+    },
+    {
+      "name": "登记一笔 M1+M2 部分归还",
+      "ms": 432,
+      "cls": 0,
+      "overflow": false,
+      "longTasks": [],
+      "paints": [],
+      "scripts": {
+        "count": 0,
+        "bytes": 0,
+        "wire": 0,
+        "rows": []
+      },
+      "api": {
+        "count": 2,
+        "bytes": 801,
+        "wire": 1401,
+        "rows": [
+          {
+            "path": "/api/operate",
+            "bytes": 91,
+            "wire": 391,
+            "start": 969,
+            "end": 1070
+          },
+          {
+            "path": "/api/return",
+            "bytes": 710,
+            "wire": 1010,
+            "start": 1072,
+            "end": 1160
+          }
+        ]
+      },
+      "other": {
+        "count": 0,
+        "bytes": 0,
+        "wire": 0,
+        "rows": []
+      }
+    },
+    {
+      "name": "重开团队核对部分归还结果",
+      "ms": 349,
+      "cls": 0,
+      "overflow": false,
+      "longTasks": [],
+      "paints": [],
+      "scripts": {
+        "count": 0,
+        "bytes": 0,
+        "wire": 0,
+        "rows": []
+      },
+      "api": {
+        "count": 1,
+        "bytes": 1777,
+        "wire": 2077,
+        "rows": [
+          {
+            "path": "/api/members",
+            "bytes": 1777,
+            "wire": 2077,
+            "start": 1315,
+            "end": 1409
+          }
+        ]
+      },
+      "other": {
+        "count": 0,
+        "bytes": 0,
+        "wire": 0,
+        "rows": []
+      }
+    },
+    {
+      "name": "原号页面复用逐成员时间线",
+      "ms": 582,
+      "cls": 0.19393427014725548,
+      "overflow": false,
+      "longTasks": [],
+      "paints": [
+        {
+          "time": 208,
+          "value": 0,
+          "name": "first-paint"
+        },
+        {
+          "time": 208,
+          "value": 0,
+          "name": "first-contentful-paint"
+        }
+      ],
+      "scripts": {
+        "count": 3,
+        "bytes": 21849,
+        "wire": 2101,
+        "rows": [
+          {
+            "path": "/js/trail-c16fbc8c.js",
+            "bytes": 12596,
+            "wire": 0,
+            "start": 100,
+            "end": 100
+          },
+          {
+            "path": "/js/case-7c87613d.js",
+            "bytes": 1801,
+            "wire": 2101,
+            "start": 206,
+            "end": 294
+          },
+          {
+            "path": "/js/members-29929890.js",
+            "bytes": 7452,
+            "wire": 0,
+            "start": 384,
+            "end": 384
+          }
+        ]
+      },
+      "api": {
+        "count": 2,
+        "bytes": 2324,
+        "wire": 2924,
+        "rows": [
+          {
+            "path": "/api/record",
+            "bytes": 547,
+            "wire": 847,
+            "start": 297,
+            "end": 382
+          },
+          {
+            "path": "/api/members",
+            "bytes": 1777,
+            "wire": 2077,
+            "start": 388,
+            "end": 482
+          }
+        ]
+      },
+      "other": {
+        "count": 1,
+        "bytes": 3614,
+        "wire": 3914,
+        "rows": [
+          {
+            "path": "/style.css",
+            "bytes": 3614,
+            "wire": 3914,
+            "start": 99,
+            "end": 201
+          }
+        ]
+      }
+    },
+    {
+      "name": "入场台确认已在场成员不可重复放行",
+      "ms": 514,
+      "cls": 0.06539275221027933,
+      "overflow": false,
+      "longTasks": [],
+      "paints": [
+        {
+          "time": 200,
+          "value": 0,
+          "name": "first-paint"
+        },
+        {
+          "time": 200,
+          "value": 0,
+          "name": "first-contentful-paint"
+        }
+      ],
+      "scripts": {
+        "count": 3,
+        "bytes": 24047,
+        "wire": 0,
+        "rows": [
+          {
+            "path": "/js/trail-c16fbc8c.js",
+            "bytes": 12596,
+            "wire": 0,
+            "start": 93,
+            "end": 93
+          },
+          {
+            "path": "/js/gate-90bc537f.js",
+            "bytes": 3999,
+            "wire": 0,
+            "start": 194,
+            "end": 194
+          },
+          {
+            "path": "/js/members-29929890.js",
+            "bytes": 7452,
+            "wire": 0,
+            "start": 322,
+            "end": 322
+          }
+        ]
+      },
+      "api": {
+        "count": 2,
+        "bytes": 2961,
+        "wire": 3561,
+        "rows": [
+          {
+            "path": "/api/entry",
+            "bytes": 1184,
+            "wire": 1484,
+            "start": 198,
+            "end": 287
+          },
+          {
+            "path": "/api/members",
+            "bytes": 1777,
+            "wire": 2077,
+            "start": 332,
+            "end": 423
+          }
+        ]
+      },
+      "other": {
+        "count": 1,
+        "bytes": 3614,
+        "wire": 3914,
+        "rows": [
+          {
+            "path": "/style.css",
+            "bytes": 3614,
+            "wire": 3914,
+            "start": 93,
+            "end": 192
+          }
+        ]
+      }
+    },
+    {
+      "name": "访客原凭证展开同号成员",
+      "ms": 576,
+      "cls": 0.07131306228866931,
+      "overflow": false,
+      "longTasks": [],
+      "paints": [
+        {
+          "time": 204,
+          "value": 0,
+          "name": "first-paint"
+        },
+        {
+          "time": 204,
+          "value": 0,
+          "name": "first-contentful-paint"
+        }
+      ],
+      "scripts": {
+        "count": 2,
+        "bytes": 20048,
+        "wire": 0,
+        "rows": [
+          {
+            "path": "/js/trail-c16fbc8c.js",
+            "bytes": 12596,
+            "wire": 0,
+            "start": 97,
+            "end": 97
+          },
+          {
+            "path": "/js/members-29929890.js",
+            "bytes": 7452,
+            "wire": 0,
+            "start": 348,
+            "end": 348
+          }
+        ]
+      },
+      "api": {
+        "count": 2,
+        "bytes": 2221,
+        "wire": 2821,
+        "rows": [
+          {
+            "path": "/api/visitor",
+            "bytes": 444,
+            "wire": 744,
+            "start": 198,
+            "end": 283
+          },
+          {
+            "path": "/api/members",
+            "bytes": 1777,
+            "wire": 2077,
+            "start": 366,
+            "end": 458
+          }
+        ]
+      },
+      "other": {
+        "count": 1,
+        "bytes": 3614,
+        "wire": 3914,
+        "rows": [
+          {
+            "path": "/style.css",
+            "bytes": 3614,
+            "wire": 3914,
+            "start": 97,
+            "end": 195
+          }
+        ]
+      }
+    }
+  ],
+  "layout": {
+    "maxCls": 0.19393427014725548,
+    "anyOverflow": false,
+    "longTaskCount": 0
+  },
+  "checks": [
+    {
+      "name": "界面部分归还状态",
+      "ok": true,
+      "detail": {
+        "M1": "已归还",
+        "M2": "已归还",
+        "M3": "已放行",
+        "M4": "保有席位",
+        "screenshot": "/workspace/var/member-return-desk.png"
+      }
+    },
+    {
+      "name": "原号页面复用同一席位组件",
+      "ok": true,
+      "detail": {
+        "screenshot": "/workspace/var/member-return-record.png"
+      }
+    },
+    {
+      "name": "入场台行内禁用已放行/已归还成员",
+      "ok": true,
+      "detail": {
+        "M3": "已放行无放行按钮",
+        "M1": "已归还无放行按钮",
+        "screenshot": "/workspace/var/member-entry-desk.png"
+      }
+    },
+    {
+      "name": "访客凭证页复用同一席位组件",
+      "ok": true,
+      "detail": {
+        "id": "T0001"
+      }
+    },
+    {
+      "name": "部分归还后的成员计数",
+      "ok": true,
+      "detail": {
+        "total": 6,
+        "held": 3,
+        "inside": 1,
+        "returned": 2,
+        "cancelled": 0,
+        "expired": 0
+      }
+    },
+    {
+      "name": "运营总览区分保有席位与现场占用",
+      "ok": true,
+      "detail": {
+        "booked": 12,
+        "held": 9,
+        "inside": 1,
+        "returned": 2,
+        "expired": 0,
+        "cancelled": 0,
+        "late": 0,
+        "lateGroups": 0,
+        "early": 0
+      }
+    },
+    {
+      "name": "事件在途与成员事实一致",
+      "ok": true,
+      "detail": {
+        "running": 1,
+        "stillInside": 1
+      }
+    },
+    {
+      "name": "晚到旧登记命中旧版次被拒",
+      "ok": true,
+      "detail": {
+        "status": 409,
+        "code": "stale"
+      }
+    },
+    {
+      "name": "已归还成员的重复放行被成员状态拒绝",
+      "ok": true,
+      "detail": {
+        "status": 409,
+        "code": "member-state",
+        "details": {
+          "member": "M1",
+          "state": "returned"
+        }
+      }
+    },
+    {
+      "name": "冻结版次保留归还前在途事实",
+      "ok": true,
+      "detail": {
+        "total": 6,
+        "held": 3,
+        "inside": 3,
+        "returned": 0,
+        "cancelled": 0,
+        "expired": 0
+      }
+    },
+    {
+      "name": "部分归还回执重试幂等",
+      "ok": true,
+      "detail": {
+        "firstSequence": 5,
+        "replayStatus": 200
+      }
+    },
+    {
+      "name": "原据完整记录成员级入离且拒绝操作不入账",
+      "ok": true,
+      "detail": [
+        {
+          "sequence": 1,
+          "action": "reserve",
+          "members": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6"
+          ]
+        },
+        {
+          "sequence": 3,
+          "action": "admit",
+          "members": [
+            "M1",
+            "M2",
+            "M3"
+          ]
+        },
+        {
+          "sequence": 4,
+          "action": "return",
+          "members": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "sequence": 5,
+          "action": "return",
+          "members": [
+            "M3"
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "members": {
+      "total": 6,
+      "held": 3,
+      "inside": 0,
+      "returned": 3,
+      "cancelled": 0,
+      "expired": 0
+    },
+    "returnStage": "full",
+    "partialMomentTotals": {
+      "booked": 12,
+      "held": 9,
+      "inside": 1,
+      "returned": 2,
+      "expired": 0,
+      "cancelled": 0,
+      "late": 0,
+      "lateGroups": 0,
+      "early": 0
+    },
+    "finalTotals": {
+      "booked": 12,
+      "held": 9,
+      "inside": 0,
+      "returned": 3,
+      "expired": 0,
+      "cancelled": 0,
+      "late": 0,
+      "lateGroups": 0,
+      "early": 0
+    },
+    "ridgeReconcile": {
+      "running": 0,
+      "stillInside": 0,
+      "consistent": true
+    }
+  },
+  "coverage": [
+    {
+      "url": "/js/trail-c16fbc8c.js",
+      "functions": 39,
+      "executed": 30
+    },
+    {
+      "url": "/js/gate-90bc537f.js",
+      "functions": 12,
+      "executed": 10
+    },
+    {
+      "url": "/js/members-29929890.js",
+      "functions": 19,
+      "executed": 16
+    },
+    {
+      "url": "/js/trail-c16fbc8c.js",
+      "functions": 30,
+      "executed": 13
+    },
+    {
+      "url": "/js/case-7c87613d.js",
+      "functions": 3,
+      "executed": 2
+    },
+    {
+      "url": "/js/members-29929890.js",
+      "functions": 14,
+      "executed": 9
+    },
+    {
+      "url": "/js/trail-c16fbc8c.js",
+      "functions": 38,
+      "executed": 24
+    },
+    {
+      "url": "/js/gate-90bc537f.js",
+      "functions": 12,
+      "executed": 9
+    },
+    {
+      "url": "/js/members-29929890.js",
+      "functions": 16,
+      "executed": 10
+    },
+    {
+      "url": "/js/trail-c16fbc8c.js",
+      "functions": 42,
+      "executed": 20
+    },
+    {
+      "url": "/js/trail-c16fbc8c.js",
+      "functions": 42,
+      "executed": 19
+    },
+    {
+      "url": "/js/members-29929890.js",
+      "functions": 14,
+      "executed": 9
+    }
+  ],
+  "faults": [],
+  "screenshots": {
+    "record": "/workspace/var/member-return-record.png",
+    "returnDesk": "/workspace/var/member-return-desk.png",
+    "entryDesk": "/workspace/var/member-entry-desk.png"
+  }
+}

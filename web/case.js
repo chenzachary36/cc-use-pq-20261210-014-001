@@ -10,6 +10,7 @@ export async function showCase(root,signal) {
   const data=await read('record?'+params(fields),{ signal });
   if (signal.aborted) return;
   const evidence=el('div');
+  const rosterArea=el('div');
   const open=button('展开此号现场原据');
   open.addEventListener('click',async() => {
     open.disabled=true;
@@ -25,5 +26,12 @@ export async function showCase(root,signal) {
     metric([['预约人数',data.people],['预约时点',clock(data.reserved)],['实际入场',clock(data.admitted)],
       ['实际归还',clock(data.returned)],['记录版次',data.sequence]]),data.admissionNote && el('p',{},'入场说明：'+data.admissionNote),
     data.returnNote && el('p',{},'归还说明：'+data.returnNote)),
+    panel(el('h2',{},'同号逐成员席位'),rosterArea),
     panel(open,evidence),link('返回运营核对','/control'));
+  try {
+    const { mountMemberRecord }=await import('./members.js');
+    await mountMemberRecord(rosterArea,{ id,version:version ?? undefined,signal });
+  } catch(error) {
+    if (!signal.aborted) rosterArea.replaceChildren(status(error.message,true));
+  }
 }

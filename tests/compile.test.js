@@ -18,6 +18,17 @@ test('真实构建依赖图与输出文件对应，冷开不载运营、核验�
     assert.ok(split.scripts.some(row => row.sources.includes('web/'+page+'.js')));
     assert.ok(single.scripts[0].sources.includes('web/'+page+'.js'));
   }
+  // 逐成员详情是选中团队后才加载的懒块，绝不进入首屏初始图。
+  assert.equal(source.includes('web/members.js'),false);
+  const memberChunk=split.scripts.find(row => row.sources.includes('web/members.js'));
+  assert.ok(memberChunk,'构建图应包含 members 懒块');
+  const entryRow=split.scripts.find(row => row.entry);
+  assert.ok(entryRow.dynamic.includes(memberChunk.url),'入口或岗位块应动态引用成员块');
+  // 18 KiB 首屏预算：入口正文，以及归还岗冷开立即加载的 gate 块之和。
+  assert.ok(entryRow.bytes <= 18*1024,'入口脚本正文 '+entryRow.bytes+' 超过 18 KiB');
+  const gateRow=split.scripts.find(row => row.sources.includes('web/gate.js'));
+  assert.ok(entryRow.bytes+gateRow.bytes <= 18*1024,
+    '归还岗首屏脚本 '+ (entryRow.bytes+gateRow.bytes) +' 超过 18 KiB');
   assert.equal(single.scripts.length,1);
   assert.ok(split.initial.bytes < single.initial.bytes*.75);
   for (const mode of [split,single]) {

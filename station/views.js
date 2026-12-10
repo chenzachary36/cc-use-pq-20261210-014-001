@@ -1,19 +1,21 @@
 import { routes,labels,slotOf } from '../trail/catalog.js';
-import { choices,isClosed,nextStatus } from '../trail/availability.js';
+import { choices,isClosed } from '../trail/availability.js';
+import { groupPhase,memberCounts,publicMember,returnStage } from '../trail/members.js';
 import { entryReadiness,returnReadiness } from './checkpoint.js';
 import { owned } from './operations.js';
 import { integer,lookup } from '../trail/guards.js';
 
 function basic(group,at) {
-  const phase=nextStatus(group,at);
+  const phase=groupPhase(group,at);
   const route=routes[group.route];
   const slot=slotOf(group.route,group.slot);
   return {
     id:group.id,route:group.route,title:route.title,slot:group.slot,
     window:{ start:slot.start,last:slot.last,end:slot.end },
-    phase,status:labels[phase],people:group.people,reserved:group.reserved,
+    phase,status:labels[phase] ?? phase,people:group.people,reserved:group.reserved,
     admitted:group.admitted,returned:group.returned,cancelled:group.cancelled,
     returnReason:group.returnReason,
+    counts:memberCounts(group,at),returnStage:returnStage(group,at),
   };
 }
 export function home(state) {
@@ -32,10 +34,27 @@ export function desk(state,mode) {
     ...basic(group,state.minute),contact:group.contact,
     closed:isClosed(state,group.route),readiness:mode === 'entry' ? entryReadiness(state,group):returnReadiness(state,group),
   }));
+  // 分批办理后同一预约号可能同时有待放行成员与待归还成员，
+  // 因此岗位待办按“是否还有可办理成员”判定，而不是整团单一相位。
+  const eligible=groups.filter(row => mode === 'entry'
+    ? row.counts.held > 0
+    : row.counts.inside > 0);
   return {
     sequence:state.sequence,minute:state.minute,
-    eligible:groups.filter(group => group.phase === (mode === 'entry' ? 'held':'inside')),
+    eligible,
     routes:choices(state).map(({ id,title,closed }) => ({ id,title,closed })),
+  };
+}
+export function members(state,id) {
+  const group=lookup(state.groups,id,'预约');
+  const at=state.minute;
+  return {
+    sequence:state.sequence,minute:at,...basic(group,at),
+    contact:group.contact,youngest:group.youngest,
+    closed:isClosed(state,group.route),notice:state.closures[group.route]?.reason ?? null,
+    admissionNote:group.admissionNote,returnNote:group.returnNote,
+    readiness:{ entry:entryReadiness(state,group),return:returnReadiness(state,group) },
+    members:group.members.map(member => publicMember(member,group,at)),
   };
 }
 export function record(state,id) {

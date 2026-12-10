@@ -21,8 +21,14 @@ export function scenario() {
   function admit(id,minute,people=snapshot.groups[id].people) {
     return step('admit',{ id,minute,people,station:'entry',note:'现场人数核实' });
   }
+  function admitMembers(id,members,minute,note='逐成员现场核验') {
+    return step('admit',{ id,minute,station:'entry',note,members });
+  }
   function returned(id,minute,reason='normal') {
     return step('return',{ id,minute,people:snapshot.groups[id].people,station:'return',note:'全员归还确认',reason });
+  }
+  function returnMembers(id,members,minute,reason='normal',note='分批归还确认') {
+    return step('return',{ id,minute,station:'return',note,reason,members });
   }
   function tick(minute) {
     return step('tick',{ minute,station:'control' });
@@ -35,5 +41,5 @@ export function scenario() {
     assert.throws(() => step(action,fields),error => error.code === code && (!status || error.status === status));
     assert.equal(snapshot,prior);
   }
-  return { state:() => snapshot,proof:id => proofs.get(id),reserve,admit,returned,tick,alert,step,body,reject };
+  return { state:() => snapshot,proof:id => proofs.get(id),reserve,admit,admitMembers,returned,returnMembers,tick,alert,step,body,reject };
 }

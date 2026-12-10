@@ -4,6 +4,9 @@ import { params,read } from './channel.js';
 function detailed(route) {
   return el('section',{},el('h3',{},route.title),
     metric([['现场峰值',route.peak],['在途事实',route.stillInside],['事件在途',route.running],['核对',route.consistent ? '一致':'待查']]),
+    route.partialGroups?.length ? table('部分归还中的预约号',['预约号','已归还','仍在途','保有席位'],
+      route.partialGroups.map(row => [row.id,row.returned,row.inside,row.held])) : null,
+    route.fullReturned?.length ? el('p',{ class:'info' },'已入场成员全员归还：'+route.fullReturned.join('、')) : null,
     table('分段名额核对',['开始','截止放行','有效预约','入场','归还','在途','过期','取消'],
       route.slots.map(row => [clock(row.start),clock(row.last),row.valid,row.entered,row.exited,row.outstanding,row.expired,row.cancelled])),
     route.returnedLate.length ? table('已经归还的超时记录',['预约号','人数','超时分钟'],
@@ -32,8 +35,10 @@ export async function showReconciliation(root,version,routes,signal) {
   }
   reveal.addEventListener('click',() => {
     if (!report) return;
-    events.replaceChildren(table('逐次入离场',['版次','预约号','时点','人数','动作','在途'],
-      report.entries.map(row => [row.sequence,row.id,clock(row.minute),row.people,row.action === 'admit' ? '入场':'归还',row.running])));
+    events.replaceChildren(table('逐次入离场',['版次','预约号','时点','人数','成员','动作','在途'],
+      report.entries.map(row => [row.sequence,row.id,clock(row.minute),row.people,
+        Array.isArray(row.members) && row.members.length ? row.members.join('、') : '—',
+        row.action === 'admit' ? '入场':'归还',row.running])));
   });
   selection.addEventListener('change',load);
   root.replaceChildren(el('h2',{},'名额与现场计数'),label('核验步道',selection),area,reveal,events);

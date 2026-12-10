@@ -15,7 +15,7 @@ export const routes = {
     slots:[{ id:'early',start:480,end:570,last:525 },{ id:'late',start:630,end:750,last:690 }],
   },
 };
-export const labels={ held:'预约有效',inside:'在途',returned:'已归还',cancelled:'已取消',expired:'预约过期' };
+export const labels={ held:'预约有效',inside:'在途',partial:'部分归还',returned:'已归还',cancelled:'已取消',expired:'预约过期' };
 export function schedule() {
   return Object.entries(routes).map(([id,route]) => ({
     id,title:route.title,limit:route.limit,age:route.age,slots:route.slots,

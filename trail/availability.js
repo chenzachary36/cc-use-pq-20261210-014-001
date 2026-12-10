@@ -19,13 +19,22 @@ export function isClosed(state,route) {
   lookup(routes,route,'步道');
   return state.closures[route]?.closed ?? false;
 }
+// 现场实际占用：只数状态为 inside 的成员（已放行且未确认归还）。
+export function memberOnTrail(state,route) {
+  return Object.values(state.groups)
+    .filter(group => group.route === route)
+    .reduce((sum,group) => sum+group.members.filter(member => member.state === 'inside').length,0);
+}
+// 仍保有预约时段席位：held 且尚未过最晚放行时间的成员。
+export function memberWaiting(state,route,slotId,at) {
+  return Object.values(state.groups)
+    .filter(group => group.route === route && group.slot === slotId)
+    .reduce((sum,group) => sum+group.members
+      .filter(member => member.state === 'held' && at <= slotOf(group.route,group.slot).last).length,0);
+}
 export function headcount(state,route,slot,at=state.minute) {
-  const all=Object.values(state.groups);
-  const relevant=all.filter(group => group.route === route);
-  const held=relevant.filter(group => group.slot === slot && currentHold(group,at));
-  const inside=relevant.filter(group => group.phase === 'inside');
-  const waiting=held.reduce((sum,g) => sum+g.people,0);
-  const onTrail=inside.reduce((sum,g) => sum+g.people,0);
+  const waiting=memberWaiting(state,route,slot,at);
+  const onTrail=memberOnTrail(state,route);
   return { waiting,onTrail,remaining:Math.max(0,routes[route].limit-waiting-onTrail) };
 }
 export function choices(state) {
@@ -59,6 +68,15 @@ export function checkEntry(state,group,at) {
   verify(!isClosed(state,group.route),'closure','当前步道关闭，暂缓进入',409);
   const { onTrail }=headcount(state,group.route,group.slot,at);
   verify(onTrail+group.people <= routes[group.route].limit,'capacity','仍有在途人员，请等归还后办理',409);
+}
+// 逐成员分批放行时，按本批人数核对现场容量；成员自身的 held 席位不计入在途。
+export function checkMemberEntry(state,group,count,at) {
+  const slot=slotOf(group.route,group.slot);
+  verify(minutes(slot,at).admission,'window','不在可放行的预约时间',409);
+  verify(!isClosed(state,group.route),'closure','当前步道关闭，暂缓进入',409);
+  const onTrail=memberOnTrail(state,group.route);
+  verify(onTrail+count <= routes[group.route].limit,'capacity','现场容量不足，请等归还后再放行',409,
+    { onTrail,limit:routes[group.route].limit,remaining:Math.max(0,routes[group.route].limit-onTrail) });
 }
 export function nextStatus(group,at) {
   if (group.phase === 'held' && !currentHold(group,at)) return 'expired';

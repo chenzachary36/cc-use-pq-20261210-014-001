@@ -86,11 +86,24 @@ function ticket(data,identity,send,clear,signal) {
       if (!signal.aborted) notice.replaceChildren(status(error.message,true));
     } finally { open.disabled=false; }
   });
+  const rosterDetail=el('div');
+  const rosterButton=button('查看同号逐成员席位');
+  rosterButton.addEventListener('click',async() => {
+    rosterButton.disabled=true;
+    try {
+      const { mountMemberRecord }=await import('./members.js');
+      await mountMemberRecord(rosterDetail,{ id:data.id,signal });
+      rosterButton.hidden=true;
+    } catch (error) {
+      if (!signal.aborted) rosterDetail.replaceChildren(status(error.message,true));
+      else rosterButton.disabled=false;
+    }
+  });
   return panel(el('h2',{},data.status),el('p',{},data.contact+' · '+data.id+' · '+data.title),
     metric([['人数',data.people],['最晚放行',clock(data.window.last)],['约定归还',clock(data.window.end)],
       ['实际入场',clock(data.admitted)],['实际归还',clock(data.returned)]]),
     data.closed ? el('p',{ class:'notice' },'步道暂缓开放。'+data.notice) : null,
-    el('div',{ class:'row' },controls,open),notice);
+    el('div',{ class:'row' },controls,open,rosterButton),notice,rosterDetail);
 }
 export async function book(root,signal) {
   let identity=credential();

@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { DomainError,integer,lookup,verify } from '../trail/guards.js';
 import { routes } from '../trail/catalog.js';
 import { openStore } from './storage.js';
-import { desk,evidence,home,record,visitor } from './views.js';
+import { desk,evidence,home,members,record,visitor } from './views.js';
 import { reconciliation } from './audit.js';
 import { csv,overview,pending,series } from './report.js';
 
@@ -52,6 +52,7 @@ function view(store,req,res,path,params) {
     return send(res,{ title:item.title,briefing:item.briefing,notice:live.closures[route] ?? null,sequence:live.sequence });
   }
   if (path === '/api/entry' || path === '/api/return') return send(res,desk(live,path.slice(5)));
+  if (path === '/api/members') return send(res,members(state,id));
   if (path === '/api/reconcile') return send(res,reconciliation(state,route));
   if (path === '/api/report') return send(res,overview(state));
   if (path === '/api/pending') return send(res,pending(state,route));

@@ -1,7 +1,7 @@
 import { box,button,clock,el,form,label,metric,panel,pick,status,table,timeInput } from './elements.js';
 import { read,refresher,transaction } from './channel.js';
 
-function gateForm(item,data,mode,send) {
+function wholeGroupForm(item,data,mode,send) {
   const people=box('people',item.people,{ type:'number',min:1,max:6,required:true });
   const fields=[label('现场人数',people),label('办理分钟',timeInput(data.minute)),
     label('现场说明',box('note','',{ required:true,maxlength:160 }))];
@@ -19,6 +19,23 @@ function gateForm(item,data,mode,send) {
     metric([['预约人数',item.people],['步道',item.title],['最晚放行',clock(item.window.last)],['约定归还',clock(item.window.end)]]),
     item.closed ? status('步道已关闭，归还仍可办理。',true):null,node);
 }
+
+function selectedPanel(item,data,mode,send,signal) {
+  const rosterHost=el('div',{ class:'member-roster-slot' });
+  const legacy=wholeGroupForm(item,data,mode,send);
+  legacy.setAttribute('data-whole-form','');
+  const wrap=el('div',{ class:'selected-team' },
+    rosterHost,
+    el('h3',{ class:'legacy-heading' },'整团一次性办理（适用于全员同时到场）'),
+    legacy);
+  // 动态加载逐成员详情：只有选中团队后才下载 members 块与 /api/members。
+  import('./members.js').then(({ mountMemberDesk }) =>
+    mountMemberDesk(rosterHost,{ id:item.id,mode,signal,send })).catch(error => {
+      if (!signal.aborted) rosterHost.replaceChildren(status(error.message,true));
+    });
+  return wrap;
+}
+
 export async function gate(root,mode,signal) {
   const feedback=el('div',{ 'aria-live':'polite' });
   const region=el('div');
@@ -40,9 +57,11 @@ export async function gate(root,mode,signal) {
       select.addEventListener('click',() => {
         if (sender.unsettled()) return;
         chosen=item.id;
-        editor.replaceChildren(gateForm(item,data,mode,sender.run));
+        editor.replaceChildren(selectedPanel(item,data,mode,sender.run,signal));
       });
-      return [item.id,item.contact,item.title,item.people,item.readiness.reason,
+      const stateCell=[el('span',{ class:'chip chip-'+item.phase },item.status),
+        el('span',{ class:'muted' },' '+item.readiness.reason)];
+      return [item.id,item.contact,item.title,item.people,stateCell,
         mode === 'entry' ? clock(item.window.last):clock(item.admitted),select];
     });
     region.replaceChildren(el('p',{},'现场时钟 '+clock(data.minute)+' · 第 '+data.sequence+' 版'),
@@ -50,7 +69,8 @@ export async function gate(root,mode,signal) {
         ['预约号','简称','步道','人数','状态',mode === 'entry' ? '最晚入场':'入场时点','办理'],candidates)
         : status('当前没有待办团队。'));
     const current=items.find(item => item.id === chosen);
-    editor.replaceChildren(current ? gateForm(current,data,mode,sender.run):null);
+    if (current) editor.replaceChildren(selectedPanel(current,data,mode,sender.run,signal));
+    else editor.replaceChildren();
   }
   root.replaceChildren(el('h1',{},mode === 'entry' ? '入场核验':'归还核验'),
     feedback,region,editor,refresher('刷新岗位待办',signal,reload,feedback));

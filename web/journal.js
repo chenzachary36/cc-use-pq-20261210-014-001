@@ -26,8 +26,9 @@ export async function browse(root,version,signal,id) {
       more.hidden=next === null;
       information.textContent='第 '+result.sequence+' 版 · '+rows.length+' 条原据';
       feedback.replaceChildren();
-      area.replaceChildren(rows.length ? table('现场原据',['版次','预约号','时点','动作','岗位','人数','说明'],
-        rows.map(row => [row.sequence,row.id,clock(row.minute),events[row.action],stations[row.station],row.people,row.note])):status('没有现场原据。'));
+      area.replaceChildren(rows.length ? table('现场原据',['版次','预约号','时点','动作','岗位','人数','成员','说明'],
+        rows.map(row => [row.sequence,row.id,clock(row.minute),events[row.action],stations[row.station],row.people,
+          Array.isArray(row.members) && row.members.length ? row.members.join('、') : '—',row.note])):status('没有现场原据。'));
     } catch(error) {
       if (!signal.aborted && ticket === serial) feedback.replaceChildren(status(error.message,true));
     } finally { if (ticket === serial) more.disabled=false; }
